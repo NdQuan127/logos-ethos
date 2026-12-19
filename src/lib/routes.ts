@@ -1,7 +1,6 @@
 /** Every internal URL is built here, so a route only ever changes in one place. */
 export const routes = {
   home: '/',
-  about: '/about/',
   /** Internal review page for the design system; not linked, not indexed. */
   rss: '/rss.xml',
   search: '/search.json',

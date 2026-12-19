@@ -22,15 +22,11 @@ export const site = {
   lang: 'vi',
   email,
 
-  nav: [
-    { href: routes.home, label: 'Bài viết', match: ['/blog/'] },
-    { href: routes.about, label: 'Giới thiệu', match: ['/about/'] },
-  ] satisfies NavLink[],
+  nav: [{ href: routes.home, label: 'Bài viết', match: ['/blog/'] }] satisfies NavLink[],
 
   footer: [
     { href: routes.rss, label: 'RSS' },
     { href: `mailto:${email}`, label: 'Email' },
-    { href: routes.about, label: 'Giới thiệu' },
   ] satisfies NavLink[],
 };
 

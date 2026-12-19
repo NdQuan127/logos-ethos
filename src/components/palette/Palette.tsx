@@ -41,18 +41,6 @@ const ACTIONS: Action[] = [
     run: () => location.assign(routes.home),
   },
   {
-    id: 'about',
-    label: 'Giới thiệu',
-    keywords: 'about lien he tac gia',
-    icon: icon(
-      <>
-        <circle cx="12" cy="8" r="4" />
-        <path d="M4 21a8 8 0 0 1 16 0" />
-      </>,
-    ),
-    run: () => location.assign(routes.about),
-  },
-  {
     id: 'theme',
     label: 'Đổi nền sáng/tối',
     keywords: 'theme dark light toi sang giao dien',
