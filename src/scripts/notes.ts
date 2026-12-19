@@ -1,7 +1,8 @@
-import { autoUpdate, computePosition, flip, offset, shift } from '@floating-ui/dom';
+import { autoUpdate, computePosition, flip, inline, offset, shift } from '@floating-ui/dom';
 
 /**
- * Footnote numbers and sidenote letters open their note in a small popover.
+ * Footnote numbers, sidenote letters and phrases with a note anchored to them
+ * open their note in a small popover.
  * Pointer: opens on hover after a short pause, stays while the pointer is on
  * the note, and a click pins it. Keyboard: Enter toggles it, Escape closes it
  * and returns focus. Touch: a tap toggles it. The footnote link still jumps to
@@ -59,7 +60,8 @@ function place(trigger: Trigger) {
   void computePosition(trigger, el, {
     placement: 'bottom',
     strategy: 'fixed',
-    middleware: [offset(8), flip({ padding: 72 }), shift({ padding: 12 })],
+    // inline(): an anchored phrase can wrap, and the note belongs under the line it is on.
+    middleware: [inline(), offset(8), flip({ padding: 72 }), shift({ padding: 12 })],
   }).then(({ x, y, placement }) => {
     el.style.translate = `${Math.round(x)}px ${Math.round(y)}px`;
     el.style.setProperty('--origin', placement.startsWith('top') ? 'bottom center' : 'top center');
@@ -127,6 +129,14 @@ export function initNotes() {
       if (owner === trigger && pinned) close(false);
       else open(trigger, true);
     });
+    // An anchored phrase is a span (a button cannot wrap across lines), so it needs the keys a button has.
+    if (trigger.getAttribute('role') === 'button') {
+      trigger.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        trigger.click();
+      });
+    }
   }
 
   document.addEventListener('pointerdown', (event) => {

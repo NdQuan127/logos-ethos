@@ -2,12 +2,12 @@ import { bindOnce } from './bind';
 
 /**
  * Shows the header hairline once the page has scrolled and, on articles,
- * fills the progress bar as the reader moves through the <article>.
+ * fills the logo's disc as the reader moves through the <article>.
  */
 export function initHeader() {
   const header = document.querySelector<HTMLElement>('[data-header]');
   if (!header || !bindOnce(header, 'header')) return;
-  const progress = header.querySelector<HTMLElement>('[data-progress]');
+  const progress = header.querySelector<SVGCircleElement>('[data-progress]');
   const article = document.querySelector<HTMLElement>('article');
 
   let ticking = false;
@@ -18,7 +18,8 @@ export function initHeader() {
     const rect = article.getBoundingClientRect();
     const total = rect.height - window.innerHeight;
     const done = total > 0 ? Math.min(Math.max(-rect.top / total, 0), 1) : 1;
-    progress.style.scale = `${done} 1`;
+    // The circle's pathLength is 1, so the offset is the share still unread.
+    progress.style.strokeDashoffset = String(1 - done);
   };
 
   const schedule = () => {

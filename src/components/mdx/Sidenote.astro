@@ -1,12 +1,21 @@
 ---
 /**
- * A lettered note (a, b, c) written inline, right after the word it explains:
- * `nhất quán<Sidenote>…</Sidenote>`. The letter opens the note in a popover
- * (scripts/notes.ts). Without scripts the note reads inline, in brackets.
+ * A lettered note (a, b, c) that opens in a popover (scripts/notes.ts).
+ * Two ways to write it:
+ *   `nhất quán<Sidenote>…</Sidenote>`            the letter follows the word
+ *   `<Sidenote on="một thủ tục hữu hạn">…</Sidenote>`  the note is anchored to the
+ *     phrase: the phrase is printed with a dotted underline and opens the note
+ * Without scripts the note reads inline, in brackets.
  * The markup stays on one line: whitespace would show as a space before the letter.
  */
+interface Props {
+  /** The words this note explains. They are printed in place of the component. */
+  on?: string;
+}
+
+const { on } = Astro.props;
 const id = `sidenote-${crypto.randomUUID().slice(0, 8)}`;
 ---
 
 <!-- prettier-ignore -->
-<span class="sidenote"><button type="button" class="note-ref sidenote-ref" data-note={id} aria-label="Ghi chú" aria-expanded="false"></button><span id={id} class="sidenote-body" role="note"><slot /></span></span>
+<span class="sidenote">{on ? <span class="note-on" role="button" tabindex="0" data-note={id} aria-expanded="false">{on}<span class="sidenote-ref" aria-hidden="true"></span></span> : <button type="button" class="note-ref sidenote-ref" data-note={id} aria-label="Ghi chú" aria-expanded="false"></button>}<span id={id} class="sidenote-body" role="note"><slot /></span></span>

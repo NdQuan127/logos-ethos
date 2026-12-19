@@ -110,6 +110,7 @@ Dùng trực tiếp trong mọi bài, không cần `import`. Danh sách đăng k
 | `<Term original="Consistency">Tính nhất quán</Term>`              | Thuật ngữ kèm tên gốc. Tuỳ chọn `lang` (mặc định `en`).                                                       |
 | `<Callout type="note \| warning \| idea" title="…">`              | Hộp ghi chú.                                                                                                  |
 | `từ<Sidenote>…</Sidenote>`                                        | Ghi chú đánh chữ (a, b, c), viết ngay sau từ cần giải thích. Bấm hoặc rê chuột lên chữ để mở trong một ô nổi. |
+| `<Sidenote on="cụm từ">…</Sidenote>`                              | Ghi chú gắn vào đúng cụm từ nó giải thích: cụm từ được in ra, gạch chấm bên dưới, bấm vào để mở ghi chú.      |
 | `<PullQuote author="…">`                                          | Trích dẫn nổi bật.                                                                                            |
 | `<Figure>`                                                        | Ảnh có chú thích (xem trên).                                                                                  |
 

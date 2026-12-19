@@ -13,9 +13,9 @@
   counter-reset: sidenote;
 }
 
-/* Headings and the furniture around blocks stay in the interface sans; only
-   the running text is serif. */
-.prose :is(h2, h3, h4, figcaption, table, .code-head, .statement-head, .proof summary, .callout-title) {
+/* The furniture around blocks stays in the interface sans; the running text
+   and its headings are serif. */
+.prose :is(figcaption, table, .code-head, .statement-head, .proof summary, .callout-title) {
   font-family: var(--font-sans);
 }
 
@@ -686,6 +686,43 @@ html:not(.js) .prose .code-copy {
   content: counter(sidenote, lower-alpha);
 }
 
+/*
+ * A note anchored to the words it explains (<Sidenote on="…">): the phrase
+ * carries a dotted underline and its letter, and opens the note itself. Scoped
+ * to .js: without scripts the phrase reads as plain text, the note after it.
+ */
+.js .prose .note-on {
+  border-radius: 2px;
+  cursor: help;
+  text-decoration: underline dotted var(--muted) 1.5px;
+  text-underline-offset: 0.24em;
+  transition:
+    background-color 150ms ease,
+    text-decoration-color 150ms ease;
+}
+
+.prose .note-on .sidenote-ref {
+  margin-inline-start: 0.1em;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.6em;
+  font-weight: 500;
+  line-height: 0;
+  vertical-align: 0.6em;
+  user-select: none;
+}
+
+.js .prose .note-on[aria-expanded='true'] {
+  background-color: var(--hover);
+  text-decoration-color: var(--fg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .js .prose .note-on:hover {
+    text-decoration-color: var(--fg);
+  }
+}
+
 /* With scripts the note opens in a popover; without, it reads inline. */
 .js .prose .sidenote-body {
   display: none;
@@ -793,6 +830,7 @@ html:not(.js) .prose .sidenote-body::after {
   clip: auto;
   clip-path: none;
   color: var(--fg);
+  font-family: var(--font-sans);
   font-size: var(--text-ui);
   font-weight: 600;
   letter-spacing: -0.01em;

@@ -1,7 +1,7 @@
 ---
 /**
  * The sticky top bar. It shows a hairline once the page scrolls; on articles
- * (`progress`) the hairline doubles as a reading-progress bar.
+ * (`progress`) the logo's disc fills as the reader moves through the text.
  */
 import { Search } from '@lucide/astro';
 import Logo from './Logo.astro';
@@ -22,7 +22,7 @@ const pathname = Astro.url.pathname;
 </a>
 <header class="header" data-header>
   <div class="wrap bar">
-    <Logo />
+    <Logo progress={progress} />
     <nav class="nav" aria-label="Điều hướng chính">
       {site.nav.map((link) => (
         <a href={link.href} aria-current={isCurrent(link, pathname) ? 'page' : undefined}>
@@ -37,7 +37,6 @@ const pathname = Astro.url.pathname;
       <ThemeButton />
     </div>
   </div>
-  {progress && <div class="progress" data-progress aria-hidden="true"></div>}
 </header>
 
 <style>
@@ -130,16 +129,5 @@ const pathname = Astro.url.pathname;
     .actions {
       margin-inline-start: auto;
     }
-  }
-
-  .progress {
-    position: absolute;
-    right: 0;
-    bottom: -1px;
-    left: 0;
-    height: 1px;
-    background-color: var(--fg);
-    transform-origin: left;
-    scale: 0 1;
   }
 </style>
