@@ -13,13 +13,14 @@ import IconSwap from '../ui/IconSwap.astro';
 
 <style>
   /* The icon names the theme you would switch to: a moon in light, a sun in dark. */
-  :global(.dark) .theme-swap > :global(:first-child) {
+  /* The span lives in IconSwap and carries no scope attribute, so the whole selector is global. */
+  :global(.dark .theme-swap > :first-child) {
     opacity: 0;
     scale: 0.6;
     filter: blur(3px);
   }
 
-  :global(.dark) .theme-swap > :global(:last-child) {
+  :global(.dark .theme-swap > :last-child) {
     opacity: 1;
     scale: 1;
     filter: none;

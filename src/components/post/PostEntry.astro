@@ -127,6 +127,8 @@ const Heading = `h${level}` as const;
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
+    /* 24px: it sits on top of the row-wide post link, so a short target sends taps to the post. */
+    min-height: 1.5rem;
     text-decoration: none;
     transition: color 150ms ease;
   }
